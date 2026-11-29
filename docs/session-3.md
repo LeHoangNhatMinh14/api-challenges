@@ -23,18 +23,18 @@ Limit (largest p(95)): 8.26 ms. Average: 6.33 ms. Largest + 20%: 9.91 ms.
 The median stayed between 1.7 and 2.1 in all five runs but p(95) ranged from 3.5 to 8.2. p(95) is decided by only the slowest 19 of the 380 requests, so a few slow requests can move it a lot, while the median barely changes.
 
 The load was the same in every run, so the difference must come from my PC or the api (suspects: firefox browser or discord running or steam as well).
-I could not tell the cause from five runs . To find out I would need to extend the run times of the tests and have a steadier ramp up.
+I could not tell the cause from five runs .
 
 ## Decision
 Limit = 8.26 ms p(95), the largest of the five runs. Reason: I chose the rule before the runs, and with the noise I measured (3.5 to 8.3 ms) the average (6.33 ms) would fail about half of normal runs, while the largest passes all five..
 What this lets through: a real slowdown from about 3.5 ms to just under 8.26 ms would not be caught.
 
 ## Prediction check
-I predicted 2.1 to 3.5 ms. The five runs gave 3.54 to 8.26 ms. 1 of five were inside my range.
+I predicted 2.1 to 3.5 ms. The five runs gave 3.54 to 8.26 ms. 0 of five were inside my range.
 Why I missed: The runs ran a lot of requests and was a bit more load on the server, so I would say that's why it affected the server abit
 
 ## Setup
-Machine: Intel i5 13th gen, 32GB or DDR4 ram (CPU, RAM). k6 v2.3.0. URL http://localhost:4567/simpleapi/items. Script test/baseline.js.
+Machine: Intel i5 (13th gen), 32 GB RAM. k6 v2.3.0. URL http://localhost:4567/simpleapi/items. Script test/baseline.js.
 Programs open during the runs: Firefox, Discord, Docker.
 
 ## Limits
